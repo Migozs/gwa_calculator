@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GWA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>GWA Calculator</h1>
+
+        <div class="theme-toggle">
+            <span>THEME</span>
+            <label class="switch">
+                <input type="checkbox" id="themeSwitch">
+                <span class="slider round"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="display-wrapper">
+        <div class="display-box">
+            <h2 id="gwaValue"></h2>
+            <p id="honorStatus"></p>
+        </div>
+    </div>
+
+    <!-- HONOR SIGNBOARD -->
+    <div class="honor-signboard">
+        <div class="signboard-panel">
+            <p class="signboard-title">HONOR GUIDE</p>
+            <div class="signboard-entry">
+                <span class="signboard-new">Top Achiever</span>
+                <span class="signboard-latin">Summa Cum Laude</span>
+                <span class="signboard-range">GWA 1.00 – 1.20</span>
+            </div>
+            <div class="signboard-divider"></div>
+            <div class="signboard-entry">
+                <span class="signboard-new">Excellent Performer</span>
+                <span class="signboard-latin">Magna Cum Laude</span>
+                <span class="signboard-range">GWA 1.21 – 1.45</span>
+            </div>
+            <div class="signboard-divider"></div>
+            <div class="signboard-entry">
+                <span class="signboard-new">Great Standing</span>
+                <span class="signboard-latin">Cum Laude</span>
+                <span class="signboard-range">GWA 1.46 – 1.75</span>
+            </div>
+        </div>
+        <div class="signboard-pole"></div>
+    </div>
+
+    <div class="card">
+
+        <div class="dropdown-row" style="display: flex; gap: 10px;">
+            <select id="gradeSelect">
+                <option value="" disabled selected>Select your grade</option>
+                <option value="1.00">1.00</option>
+                <option value="1.25">1.25</option>
+                <option value="1.50">1.50</option>
+                <option value="1.75">1.75</option>
+                <option value="2.00">2.00</option>
+                <option value="2.25">2.25</option>
+                <option value="2.50">2.50</option>
+                <option value="2.75">2.75</option>
+                <option value="3.00">3.00</option>
+                <option value="4.00">4.00</option>
+                <option value="5.00">5.00</option>
+            </select>
+
+            <select id="unitSelect">
+                <option value="" disabled selected>Units</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+            </select>
+        </div>
+
+        <button id="addBtn">Add</button>
+
+        <div id="subjectList"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,819 @@
+/* ============================================================
+   GWA CALCULATOR - FULL CSS PIXEL ART (NO UI IMAGES)
+   Only Pixel.png and Lights.png remain (full scene backgrounds)
+   All buttons, borders, list items, delete icons = pure CSS
+   ============================================================ */
+
+
+
+/* --- 1. GENERAL BODY STYLES (NIGHT MODE) --- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* NIGHT MODE: keep the pixel art scene background */
+    background-image: url(Pixel.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #2E1A47;
+
+    color: #F8F8F8;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* --- 2. HEADER --- */
+.header {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-weight: 500;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.theme-toggle {
+    margin-top: 10px;
+    font-size: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.9;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+
+/* --- 3. THEME SWITCH --- */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 22px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #7a7a7a;
+    transition: 0.4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #ffd54f;
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+
+/* --- 4. DISPLAY WRAPPER --- */
+.display-wrapper {
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+/* --- 4. DISPLAY BOX NIGHT MODE
+   screenbordermorning.png (Image 12):
+   Light lavender/white fill, dark purple-black flat border.
+   ----------------------------------------------------------------- */
+.display-box {
+    width: 100%;
+    padding: 0;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+
+    background-color: #F2F0F5;
+
+    box-shadow:
+        0px -4px 0px 0px #2A0A3A,
+        0px 4px 0px 0px #2A0A3A,
+        -4px 0px 0px 0px #2A0A3A,
+        4px 0px 0px 0px #2A0A3A;
+}
+
+.display-box h2 {
+    margin: 0;
+    font-size: 38px;
+    position: relative;
+    top: -5px;
+    color: #1A1A1A;
+    text-shadow: 1px 1px #F8F8F8;
+    padding-right: 30px;
+}
+
+#honorStatus {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1A1A1A;
+    text-shadow: 1px 1px #F8F8F8;
+    position: relative;
+    top: -5px;
+    padding-right: 30px;
+}
+
+
+/* --- 5. CARD --- */
+.card {
+    background: rgba(26, 32, 53, 0.95);
+    width: 90%;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+
+/* --- 6. DROPDOWN ROW --- */
+.dropdown-row {
+    display: flex;
+    gap: 10px;
+}
+
+
+/* --- 7. SELECT NIGHT MODE
+   nightselectgwa/units.png (Images 8/9):
+   Light fill oval pill with dark navy stepped border and white top highlight.
+   ----------------------------------------------------------------- */
+select {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: none;
+    outline: none;
+    margin-bottom: 20px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+
+    background-color: #F0F2F8;
+    color: #1A1A2E;
+    font-weight: 600;
+
+    box-shadow:
+        0px -3px 0px 0px #0A0F3D,
+        0px 3px 0px 0px #0A0F3D,
+        -3px 0px 0px 0px #0A0F3D,
+        3px 0px 0px 0px #0A0F3D,
+
+        -6px -3px 0px 0px #F0F2F8,
+        -3px -6px 0px 0px #F0F2F8,
+        -6px -6px 0px 0px #0A0F3D,
+
+        6px -3px 0px 0px #F0F2F8,
+        3px -6px 0px 0px #F0F2F8,
+        6px -6px 0px 0px #0A0F3D,
+
+        -6px 3px 0px 0px #F0F2F8,
+        -3px 6px 0px 0px #F0F2F8,
+        -6px 6px 0px 0px #0A0F3D,
+
+        6px 3px 0px 0px #F0F2F8,
+        3px 6px 0px 0px #F0F2F8,
+        6px 6px 0px 0px #0A0F3D,
+
+        0px -1px 0px 1px rgba(255, 255, 255, 0.9) inset;
+}
+
+select option {
+    background: #0D192B;
+    color: white;
+    padding: 12px;
+    font-size: 14px;
+}
+
+
+/* --- 8. ADD BUTTON NIGHT MODE
+   buttonforaddnight.png (Image 2):
+   Grey fill, black outer border, white top-left highlight, dark grey bottom shadow.
+   ----------------------------------------------------------------- */
+button#addBtn {
+    width: 100%;
+    height: 48px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    background-color: #B0B0B0;
+    color: #1A1A1A;
+
+    box-shadow:
+        0px -4px 0px 0px #000000,
+        0px 4px 0px 0px #000000,
+        -4px 0px 0px 0px #000000,
+        4px 0px 0px 0px #000000,
+
+        0px 2px 0px 0px #FFFFFF inset,
+        2px 0px 0px 0px #FFFFFF inset,
+
+        0px -2px 0px 0px #888888 inset;
+}
+
+button#addBtn:hover {
+    opacity: 0.9;
+}
+
+button#addBtn:active {
+    box-shadow:
+        0px -4px 0px 0px #000000,
+        0px 4px 0px 0px #000000,
+        -4px 0px 0px 0px #000000,
+        4px 0px 0px 0px #000000,
+        0px -2px 0px 0px #FFFFFF inset,
+        2px 0px 0px 0px #FFFFFF inset,
+        0px 2px 0px 0px #888888 inset;
+    background-color: #A0A0A0;
+}
+
+
+/* --- 9. SUBJECT LIST ITEMS NIGHT MODE
+   insertgwanight.png (Image 6):
+   White fill, black stepped pixel corner border.
+   ----------------------------------------------------------------- */
+.subject-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px 8px 20px;
+    margin-top: 12px;
+
+    background-color: #FFFFFF;
+    color: #1A1A1A;
+
+    box-shadow:
+        0px -3px 0px 0px #000000,
+        0px 3px 0px 0px #000000,
+        -3px 0px 0px 0px #000000,
+        3px 0px 0px 0px #000000,
+
+        -6px -3px 0px 0px #FFFFFF,
+        -3px -6px 0px 0px #FFFFFF,
+        -6px -6px 0px 0px #000000,
+
+        6px -3px 0px 0px #FFFFFF,
+        3px -6px 0px 0px #FFFFFF,
+        6px -6px 0px 0px #000000,
+
+        -6px 3px 0px 0px #FFFFFF,
+        -3px 6px 0px 0px #FFFFFF,
+        -6px 6px 0px 0px #000000,
+
+        6px 3px 0px 0px #FFFFFF,
+        3px 6px 0px 0px #FFFFFF,
+        6px 6px 0px 0px #000000;
+}
+
+.subject-info {
+    display: flex;
+    gap: 30px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* --- 10. DELETE BUTTON NIGHT MODE
+   deleteredfornightingwa.png: original image kept.
+   ----------------------------------------------------------------- */
+.delete-btn {
+    background: none;
+    color: transparent;
+    border: none;
+    padding: 0;
+    width: 38px;
+    height: 38px;
+    background-image: url(deleteredfornightingwa.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.delete-btn::before {
+    display: none;
+}
+
+.delete-btn::after {
+    display: none;
+}
+
+.delete-btn:hover {
+    opacity: 0.8;
+}
+
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+
+.light {
+    background-image: url(Lights.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #A8D8EA;
+    color: #1A1A1A;
+}
+
+.light .header h1 {
+    color: #1A1A1A;
+    text-shadow: none;
+}
+
+.light .theme-toggle {
+    color: #1A1A1A;
+    text-shadow: none;
+}
+
+
+/* --- DISPLAY BOX LIGHT MODE
+   screenborder.png (Image 11):
+   Steel blue-grey fill, near-black flat border.
+   ----------------------------------------------------------------- */
+.light .display-box {
+    background-color: #6A7D96;
+    align-items: flex-end;
+
+    box-shadow:
+        0px -4px 0px 0px #1A1A1A,
+        0px 4px 0px 0px #1A1A1A,
+        -4px 0px 0px 0px #1A1A1A,
+        4px 0px 0px 0px #1A1A1A;
+}
+
+.light .display-box h2 {
+    color: #F8F8F8;
+    text-shadow: 1px 1px #1A1A1A;
+    padding-right: 30px;
+}
+
+.light #honorStatus {
+    color: #F8F8F8;
+    text-shadow: 1px 1px #1A1A1A;
+    padding-right: 30px;
+}
+
+
+/* --- CARD LIGHT MODE --- */
+.light .card {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1A1A1A;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+/* --- SELECT LIGHT MODE
+   selectgwalight/unit.png (Images 13/14):
+   Dark navy fill, same oval pill stepped border.
+   ----------------------------------------------------------------- */
+.light select {
+    background-color: #0A1A4D;
+    color: #F8F8F8;
+    font-weight: 600;
+
+    box-shadow:
+        0px -3px 0px 0px #050E2A,
+        0px 3px 0px 0px #050E2A,
+        -3px 0px 0px 0px #050E2A,
+        3px 0px 0px 0px #050E2A,
+
+        -6px -3px 0px 0px #0A1A4D,
+        -3px -6px 0px 0px #0A1A4D,
+        -6px -6px 0px 0px #050E2A,
+
+        6px -3px 0px 0px #0A1A4D,
+        3px -6px 0px 0px #0A1A4D,
+        6px -6px 0px 0px #050E2A,
+
+        -6px 3px 0px 0px #0A1A4D,
+        -3px 6px 0px 0px #0A1A4D,
+        -6px 6px 0px 0px #050E2A,
+
+        6px 3px 0px 0px #0A1A4D,
+        3px 6px 0px 0px #0A1A4D,
+        6px 6px 0px 0px #050E2A,
+
+        0px -1px 0px 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+
+/* --- ADD BUTTON LIGHT MODE
+   buttonforaddmorning.png (Image 1):
+   Gold/yellow fill, black border, white top-left highlight, dark gold bottom shadow.
+   ----------------------------------------------------------------- */
+.light button#addBtn {
+    background-color: #D4A820;
+    color: #1A1A1A;
+
+    box-shadow:
+        0px -4px 0px 0px #000000,
+        0px 4px 0px 0px #000000,
+        -4px 0px 0px 0px #000000,
+        4px 0px 0px 0px #000000,
+
+        0px 2px 0px 0px #FFFFFF inset,
+        2px 0px 0px 0px #FFFFFF inset,
+
+        0px -2px 0px 0px #9A7210 inset;
+}
+
+.light button#addBtn:hover {
+    opacity: 0.9;
+}
+
+.light button#addBtn:active {
+    box-shadow:
+        0px -4px 0px 0px #000000,
+        0px 4px 0px 0px #000000,
+        -4px 0px 0px 0px #000000,
+        4px 0px 0px 0px #000000,
+        0px -2px 0px 0px #FFFFFF inset,
+        2px 0px 0px 0px #FFFFFF inset,
+        0px 2px 0px 0px #9A7210 inset;
+    background-color: #C09818;
+}
+
+
+/* --- SUBJECT LIST ITEMS LIGHT MODE
+   insertgwamorning.png (Image 5):
+   Dark navy-slate fill, stepped pixel corners, white highlight notch top-right.
+   ----------------------------------------------------------------- */
+.light .subject-item {
+    background-color: #3A4470;
+    color: #F8F8F8;
+
+    box-shadow:
+        0px -3px 0px 0px #1A2040,
+        0px 3px 0px 0px #1A2040,
+        -3px 0px 0px 0px #1A2040,
+        3px 0px 0px 0px #1A2040,
+
+        -6px -3px 0px 0px #3A4470,
+        -3px -6px 0px 0px #3A4470,
+        -6px -6px 0px 0px #1A2040,
+
+        6px -3px 0px 0px #3A4470,
+        3px -6px 0px 0px #3A4470,
+        6px -6px 0px 0px #1A2040,
+
+        -6px 3px 0px 0px #3A4470,
+        -3px 6px 0px 0px #3A4470,
+        -6px 6px 0px 0px #1A2040,
+
+        6px 3px 0px 0px #3A4470,
+        3px 6px 0px 0px #3A4470,
+        6px 6px 0px 0px #1A2040,
+
+        -4px 4px 0px 0px #FFFFFF inset;
+}
+
+
+/* --- DELETE BUTTON LIGHT MODE
+   deletegreenformorninggwa.png: original image kept.
+   ----------------------------------------------------------------- */
+.light .delete-btn {
+    background-color: transparent;
+    background-image: url(deletegreenformorninggwa.png);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
+/* --- THEME SWITCH LIGHT MODE --- */
+.light input:checked + .slider {
+    background-color: #333;
+}
+
+.light input:checked + .slider:before {
+    background-color: #ffd54f;
+}
+
+
+/* --- SIGNBOARD --- */
+.signboard {
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 175px;
+    padding: 14px 12px;
+    background-color: #1A2035;
+    color: #F8F8F8;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    text-align: left;
+    z-index: 100;
+
+    box-shadow:
+        0px -4px 0px 0px #000,
+        0px 4px 0px 0px #000,
+        -4px 0px 0px 0px #000,
+        4px 0px 0px 0px #000,
+        -8px -4px 0px 0px #1A2035,
+        -4px -8px 0px 0px #1A2035,
+        -8px -8px 0px 0px #000,
+        8px -4px 0px 0px #1A2035,
+        4px -8px 0px 0px #1A2035,
+        8px -8px 0px 0px #000,
+        -8px 4px 0px 0px #1A2035,
+        -4px 8px 0px 0px #1A2035,
+        -8px 8px 0px 0px #000,
+        8px 4px 0px 0px #1A2035,
+        4px 8px 0px 0px #1A2035,
+        8px 8px 0px 0px #000;
+}
+
+.signboard-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: center;
+    color: #FFD54F;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #FFD54F;
+}
+
+.signboard-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 10px;
+}
+
+.signboard-item:last-child {
+    margin-bottom: 0;
+}
+
+.signboard-badge {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 6px;
+    display: inline-block;
+}
+
+.signboard-badge.top    { background-color: #FFD700; color: #1A1A1A; }
+.signboard-badge.excellent { background-color: #A0C4FF; color: #1A1A1A; }
+.signboard-badge.great  { background-color: #B5EAD7; color: #1A1A1A; }
+
+.signboard-latin {
+    font-size: 10px;
+    font-style: italic;
+    color: #CCCCCC;
+}
+
+.signboard-range {
+    font-size: 9px;
+    color: #888888;
+}
+
+/* SIGNBOARD LIGHT MODE */
+.light .signboard {
+    background-color: #2A3560;
+    color: #F8F8F8;
+
+    box-shadow:
+        0px -4px 0px 0px #000,
+        0px 4px 0px 0px #000,
+        -4px 0px 0px 0px #000,
+        4px 0px 0px 0px #000,
+        -8px -4px 0px 0px #2A3560,
+        -4px -8px 0px 0px #2A3560,
+        -8px -8px 0px 0px #000,
+        8px -4px 0px 0px #2A3560,
+        4px -8px 0px 0px #2A3560,
+        8px -8px 0px 0px #000,
+        -8px 4px 0px 0px #2A3560,
+        -4px 8px 0px 0px #2A3560,
+        -8px 8px 0px 0px #000,
+        8px 4px 0px 0px #2A3560,
+        4px 8px 0px 0px #2A3560,
+        8px 8px 0px 0px #000;
+}
+
+.light .signboard-title {
+    color: #FFD54F;
+    border-bottom-color: #FFD54F;
+}
+
+
+/* ============================================================
+   HONOR SIGNBOARD
+   ============================================================ */
+
+.honor-signboard {
+    position: fixed;
+    bottom: 0px;
+    right: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+    transform: rotate(-8deg);
+    transform-origin: bottom center;
+}
+
+.signboard-panel {
+    background-color: #1C1038;
+    border: none;
+    padding: 10px 12px;
+    width: 155px;
+    text-align: left;
+
+    /* pixel art border */
+    box-shadow:
+        0px -3px 0px 0px #FFD700,
+        0px 3px 0px 0px #FFD700,
+        -3px 0px 0px 0px #FFD700,
+        3px 0px 0px 0px #FFD700,
+
+        -6px -3px 0px 0px #1C1038,
+        -3px -6px 0px 0px #1C1038,
+        -6px -6px 0px 0px #FFD700,
+
+        6px -3px 0px 0px #1C1038,
+        3px -6px 0px 0px #1C1038,
+        6px -6px 0px 0px #FFD700,
+
+        -6px 3px 0px 0px #1C1038,
+        -3px 6px 0px 0px #1C1038,
+        -6px 6px 0px 0px #FFD700,
+
+        6px 3px 0px 0px #1C1038,
+        3px 6px 0px 0px #1C1038,
+        6px 6px 0px 0px #FFD700;
+}
+
+.signboard-title {
+    margin: 0 0 8px 0;
+    font-size: 10px;
+    font-weight: 700;
+    color: #FFD700;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.signboard-entry {
+    display: flex;
+    flex-direction: column;
+    padding: 3px 0;
+}
+
+.signboard-new {
+    font-size: 10px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.signboard-latin {
+    font-size: 9px;
+    color: #B8A9D4;
+    font-style: italic;
+}
+
+.signboard-range {
+    font-size: 9px;
+    color: #FFD700;
+    margin-top: 1px;
+}
+
+.signboard-divider {
+    height: 1px;
+    background-color: #FFD700;
+    opacity: 0.3;
+    margin: 4px 0;
+}
+
+.signboard-pole {
+    width: 6px;
+    height: 60px;
+    background-color: #FFD700;
+    box-shadow: 2px 0px 0px 0px #B89000;
+}
+
+/* Signboard light mode adjustments */
+.light .signboard-panel {
+    background-color: #F5F0DC;
+    box-shadow:
+        0px -3px 0px 0px #5C3D00,
+        0px 3px 0px 0px #5C3D00,
+        -3px 0px 0px 0px #5C3D00,
+        3px 0px 0px 0px #5C3D00,
+
+        -6px -3px 0px 0px #F5F0DC,
+        -3px -6px 0px 0px #F5F0DC,
+        -6px -6px 0px 0px #5C3D00,
+
+        6px -3px 0px 0px #F5F0DC,
+        3px -6px 0px 0px #F5F0DC,
+        6px -6px 0px 0px #5C3D00,
+
+        -6px 3px 0px 0px #F5F0DC,
+        -3px 6px 0px 0px #F5F0DC,
+        -6px 6px 0px 0px #5C3D00,
+
+        6px 3px 0px 0px #F5F0DC,
+        3px 6px 0px 0px #F5F0DC,
+        6px 6px 0px 0px #5C3D00;
+}
+
+.light .signboard-title {
+    color: #5C3D00;
+}
+
+.light .signboard-new {
+    color: #1A1A1A;
+}
+
+.light .signboard-latin {
+    color: #6B5A3E;
+}
+
+.light .signboard-range {
+    color: #8B6200;
+}
+
+.light .signboard-divider {
+    background-color: #5C3D00;
+    opacity: 0.4;
+}
+
+.light .signboard-pole {
+    background-color: #5C3D00;
+    box-shadow: 2px 0px 0px 0px #3A2500;
+    height: 60px;
+}
+
+
+
+@media (max-width: 768px) {
+    .honor-signboard {
+        display: none;
+    }
+}
+
+/* --- MEDIA QUERY FOR SMALL SCREENS --- */
+@media (max-width: 400px) {
+    .display-box {
+        padding: 20px;
+    }
+    .card {
+        padding: 15px;
+    }
+    .subject-item {
+        padding: 8px 10px;
+    }
+    .dropdown-row {
+        flex-direction: column;
+    }
+    select {
+        margin-bottom: 10px;
+    }
+}
